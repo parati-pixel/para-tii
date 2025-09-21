@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta de Girasoles</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fffbe7;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Contenedor de la carta */
+    .carta {
+      width: 280px;
+      height: 180px;
+      display: flex;
+      position: relative;
+      z-index: 10;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .lado {
+      width: 50%;
+      height: 100%;
+      background: #ffeb99;
+      border: 3px solid #f7c600;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      font-weight: bold;
+      transition: transform 1s ease;
+      transform-origin: center;
+    }
+
+    .izq {
+      border-radius: 10px 0 0 10px;
+      transform-origin: left;
+    }
+
+    .der {
+      border-radius: 0 10px 10px 0;
+      transform-origin: right;
+    }
+
+    .carta.abierta .izq {
+      transform: rotateY(-160deg);
+    }
+
+    .carta.abierta .der {
+      transform: rotateY(160deg);
+    }
+
+    /* Texto "ÁBREME" solo visible antes de abrir */
+    .texto {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 26px;
+      font-weight: bold;
+      pointer-events: none;
+    }
+
+    .carta.abierta .texto {
+      display: none;
+    }
+
+    /* Ramo */
+    .ramo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 1s ease;
+      z-index: 5;
+    }
+
+    .ramo img {
+      width: 200px;
+    }
+
+    .ramo.mostrar {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Lluvia de flores */
+    .flor {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: caer 5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes caer {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    /* Botón de música */
+    .musica {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="carta" id="carta">
+    <div class="lado izq"></div>
+    <div class="lado der"></div>
+    <div class="texto">ÁBREME</div>
+  </div>
+
+  <div class="ramo" id="ramo">
+    <img src="https://i.imgur.com/OrX4BPo.png" alt="Ramo de girasoles">
+  </div>
+
+  <div class="musica">
+    <audio id="cancion" controls>
+      <source src="flores-amarillas.mp3" type="audio/mp3">
+      Tu navegador no soporta audio.
+    </audio>
+  </div>
+
+  <script>
+    const carta = document.getElementById("carta");
+    const ramo = document.getElementById("ramo");
+    const cancion = document.getElementById("cancion");
+
+    carta.addEventListener("click", () => {
+      carta.classList.add("abierta");
+      setTimeout(() => {
+        ramo.classList.add("mostrar");
+        cancion.play();
+      }, 1200); // después de abrir la carta
+    });
+
+    // Lluvia de flores 🌸
+    function crearFlor() {
+      const flor = document.createElement("div");
+      flor.classList.add("flor");
+      const flores = ["🌸", "🌼", "🌻", "🌺"];
+      flor.innerHTML = flores[Math.floor(Math.random() * flores.length)];
+      flor.style.left = Math.random() * 100 + "vw";
+      flor.style.fontSize = (20 + Math.random() * 20) + "px";
+      flor.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(flor);
+
+      setTimeout(() => {
+        flor.remove();
+      }, 5000);
+    }
+
+    setInterval(crearFlor, 500);
+  </script>
+</body>
+</html>
